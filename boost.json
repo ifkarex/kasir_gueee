@@ -1,8 +1,0 @@
-{
-    "agents": [
-        "claude_code"
-    ],
-    "mcp": true,
-    "nightwatch": false,
-    "sail": false
-}

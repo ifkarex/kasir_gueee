@@ -1,0 +1,214 @@
+/* KasirKu — halaman masuk / daftar (tema biru, sama dengan dashboard) (tanpa gambar; dekorasi murni CSS). Berdiri sendiri, tidak mengubah app.css */
+:root{
+  --teal:#1d4fbf; --teal-d:#132a6b; --teal-dd:#0d1f52; --teal-soft:#e8eefc; --teal-line:#c5d0ee;
+  --ink:#1f2430; --muted:#6b7280; --line:#e4e8f1; --bg:#f4f6fb; --card:#fff;
+  --accent:#ff7a45; --red:#c62828; --red-soft:#fdecec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.auth{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,"Liberation Sans",sans-serif}
+a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- navbar ---------- */
+.a-nav{background:#fff;border-bottom:1px solid var(--line)}
+.a-nav-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.a-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--teal-d)}
+.a-brand:hover{text-decoration:none}
+.a-mark{width:36px;height:36px;border-radius:10px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.a-links{display:flex;align-items:center;gap:10px}
+.a-links .a-link{font-weight:700;padding:9px 14px;border-radius:10px;color:var(--teal-d)}
+.a-links .a-link:hover{background:var(--teal-soft);text-decoration:none}
+.a-links .a-btn-sm{background:var(--teal);color:#fff;font-weight:700;padding:9px 18px;border-radius:10px}
+.a-links .a-btn-sm:hover{background:var(--teal-d);text-decoration:none}
+
+/* ---------- tata letak ---------- */
+.a-main{flex:1;width:100%}
+.a-wrap{max-width:1120px;margin:0 auto;padding:36px 20px 56px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:32px;align-items:stretch}
+.a-wrap.reg{grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+.a-foot{text-align:center;color:var(--muted);font-size:14px;padding:18px 20px 26px}
+
+/* ---------- kartu form ---------- */
+.a-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:0 8px 30px rgba(19,42,107,.06)}
+.a-card h1{font-size:28px;line-height:1.2;color:var(--ink)}
+.a-card .lead{color:var(--muted);margin:8px 0 22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:22px}
+.seg .lbl{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--muted);padding:2px 8px 6px}
+.seg a{text-align:center;padding:10px 8px;border-radius:9px;font-weight:700;color:var(--muted)}
+.seg a:hover{text-decoration:none;color:var(--teal-d)}
+.seg a.on{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(29,79,191,.3)}
+
+.f{margin-bottom:16px}
+.f label{display:block;font-weight:700;font-size:15px;color:#2d3648;margin-bottom:6px}
+.f .opt{font-weight:400;color:var(--muted)}
+.in{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+.in::placeholder{color:#9aa3b5}
+.in:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(29,79,191,.14)}
+.in.bad{border-color:var(--red)}
+.pw{position:relative}
+.pw .in{padding-right:76px}
+.pw button{position:absolute;right:6px;top:6px;height:38px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--teal-d);font-weight:700;cursor:pointer}
+.pw button:hover{background:var(--teal-soft)}
+.e{color:var(--red);font-size:14px;margin-top:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.rowlink{display:flex;justify-content:flex-end;margin:-6px 0 18px;font-size:15px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:52px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;font-size:17px;cursor:pointer;padding:12px 18px}
+.btn:hover{background:var(--teal-d);text-decoration:none}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.accent{background:var(--accent)} .btn.accent:hover{background:#e8642f}
+.btn.ghost{background:#fff;color:var(--teal-d);border:2px solid var(--teal)} .btn.ghost:hover{background:var(--teal-soft)}
+.swap{text-align:center;color:var(--muted);margin-top:22px}
+.swap a{font-weight:800}
+.note{background:var(--teal-soft);color:var(--teal-dd);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ---------- panel promo kanan (tanpa gambar) ---------- */
+.a-panel{position:relative;overflow:hidden;border-radius:20px;padding:42px 40px;color:#fff;background:linear-gradient(150deg,var(--teal) 0%,#1c3a8a 50%,var(--teal-d) 100%);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.a-panel::before,.a-panel::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.a-panel::before{width:340px;height:340px;right:-110px;top:-120px}
+.a-panel::after{width:240px;height:240px;left:-90px;bottom:-100px}
+.a-panel>*{position:relative;z-index:1}
+.badge{align-self:flex-start;background:var(--accent);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;padding:6px 14px;border-radius:999px}
+.a-panel h2{font-size:32px;line-height:1.2}
+.a-panel .big{font-size:56px;font-weight:800;line-height:1}
+.a-panel .big small{font-size:22px;font-weight:700;margin-left:6px}
+.a-panel p{color:#d6e0fa;font-size:17px}
+.ticks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:32px;color:#eef3ff}
+.ticks li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.a-panel .cta{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:12px;background:#fff;color:var(--teal-d);font-weight:800;margin-top:6px}
+.a-panel .cta:hover{background:var(--teal-soft);text-decoration:none}
+.a-panel .fine{font-size:14px;color:#b8c7f0}
+
+/* strip promo di HP */
+.strip{display:none;background:var(--teal);color:#fff;text-align:center;padding:10px 16px;font-size:14.5px}
+.strip a{color:#fff;font-weight:800;text-decoration:underline}
+
+/* ---------- varian Super Admin (subdomain) ---------- */
+body.auth.admin{background:linear-gradient(160deg,#0d1f52,#132a6b 60%,#0a1840)}
+body.auth.admin .a-nav{background:transparent;border-bottom:1px solid rgba(255,255,255,.1)}
+body.auth.admin .a-brand{color:#fff} body.auth.admin .a-mark{background:var(--accent)}
+body.auth.admin .a-foot{color:#8fa3d4}
+.a-center{max-width:440px;margin:0 auto;padding:48px 20px}
+.a-center .a-card{padding:34px 30px}
+.tag{display:inline-block;background:var(--teal-soft);color:var(--teal-dd);font-weight:800;font-size:12.5px;letter-spacing:.05em;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+
+/* ---------- landing ---------- */
+.hero{max-width:1120px;margin:0 auto;padding:56px 20px 64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:44px;line-height:1.12;margin:14px 0 14px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lead{font-size:19px;color:var(--muted);max-width:560px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .btns .btn{width:auto;min-width:200px}
+.who{display:grid;gap:12px}
+.who a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink)}
+.who a:hover{border-color:var(--teal);text-decoration:none;box-shadow:0 6px 20px rgba(29,79,191,.1)}
+.who b{display:block;font-size:18px;color:var(--teal-d)} .who span{color:var(--muted);font-size:15px}
+.who h3{font-size:15px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+
+/* ---------- responsif ---------- */
+@media (max-width:900px){
+  .a-wrap,.a-wrap.reg{grid-template-columns:1fr;padding:20px 16px 40px;gap:20px}
+  .a-panel{padding:30px 24px}
+  .a-panel h2{font-size:26px}
+  .a-panel .big{font-size:44px}
+  .a-card{padding:26px 22px}
+  .a-card h1{font-size:24px}
+  .strip{display:block}
+  .hero{grid-template-columns:1fr;padding:32px 16px 40px;gap:28px}
+  .hero h1{font-size:32px}
+  .hero .btns .btn{width:100%}
+  .a-links .a-link{padding:9px 10px}
+}
+@media (max-width:560px){
+  .g2{grid-template-columns:1fr}
+  .a-nav-in{padding:12px 16px}
+  .a-brand{font-size:19px}
+}
+.swap.nm{margin:0}
+.ticks.dark li{color:var(--ink)}
+.ticks.dark li::before{background:var(--teal-soft);color:var(--teal-d)}
+
+/* ---------- menu navigasi publik ---------- */
+.a-menu{display:flex;align-items:center;gap:2px;margin-left:24px;flex:1}
+.a-menu a{font-weight:600;color:#3b4560;padding:9px 12px;border-radius:10px;font-size:15.5px}
+.a-menu a:hover{background:var(--teal-soft);color:var(--teal-d);text-decoration:none}
+html{scroll-behavior:smooth}
+.sec{max-width:1120px;margin:0 auto;padding:56px 20px;scroll-margin-top:10px}
+.sec.alt{max-width:none;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec.alt>.sec-in{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec.alt{padding-left:0;padding-right:0}
+.sec-h{text-align:center;max-width:680px;margin:0 auto 34px}
+.sec-h .eyebrow{display:inline-block;color:var(--teal);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sec-h h2{font-size:32px;line-height:1.2;margin:6px 0 10px;color:var(--ink)}
+.sec-h p{color:var(--muted);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.sec.alt .cc{background:var(--bg)}
+.cc:hover{border-color:var(--teal-line);box-shadow:0 8px 24px rgba(19,42,107,.08)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:14px}
+.cc h3{font-size:18px;margin-bottom:6px;color:var(--ink)}
+.cc p{color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:6px} .step p{color:var(--muted);font-size:15px}
+.cta-band{max-width:1120px;margin:0 auto 56px;padding:0 20px}
+.cta-in{border-radius:22px;padding:44px 32px;text-align:center;color:#fff;background:linear-gradient(150deg,var(--teal) 0%,#1c3a8a 50%,var(--teal-d) 100%)}
+.cta-in h2{font-size:30px;margin-bottom:8px} .cta-in p{color:#d6e0fa;margin-bottom:22px;font-size:17px}
+.cta-in .btn{width:auto;min-width:240px;display:inline-flex}
+.a-foot2{background:#0d1f52;color:#b8c7f0;font-size:14.5px}
+.a-foot2 .in{max-width:1120px;margin:0 auto;padding:22px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.a-foot2 a{color:#fff}
+@media (max-width:900px){
+  .a-menu{display:none}
+  .cards,.cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .sec{padding:38px 16px}.sec-h h2{font-size:25px}
+  .sec.alt>.sec-in{padding:0 16px}
+}
+@media (max-width:560px){.cards,.cards.c3{grid-template-columns:1fr}.cta-in h2{font-size:24px}.cta-in .btn{width:100%}}
+
+/* ---------- harga, FAQ, kontak ---------- */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1120px;margin:0 auto}
+.price-card{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
+.price-card.best{border-color:var(--teal);box-shadow:0 10px 30px rgba(19,42,107,.12)}
+.price-card h3{font-size:20px;color:var(--ink)}
+.price-card .pr{font-size:38px;font-weight:800;line-height:1.1;color:var(--teal-d)}
+.price-card .pr small{font-size:16px;font-weight:600;color:var(--muted)}
+.price-card .was{color:var(--muted);font-size:14.5px;margin-top:-6px}
+.price-card .ticks{margin:4px 0 8px;flex:1}
+.price-card .btn{width:100%}
+.ribbon{position:absolute;top:-13px;left:22px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:800;color:var(--teal);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 16px;color:var(--muted)}
+.contact{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.contact .btn{width:auto;min-width:220px;display:inline-flex}
+.contact .lead{color:var(--muted)}
+@media (max-width:900px){.prices{grid-template-columns:1fr}.contact .btn{width:100%}}
+
+
+/* Penyesuaian landing page: biru lebih terasa, tetap sederhana dan ringan. */
+body.auth:not(.admin){background:#edf3ff}
+.a-nav{background:#f7f9ff;border-bottom-color:#d8e3fa}
+.hero{background:linear-gradient(115deg,#e5edff 0%,#f3f6ff 70%,#edf3ff 100%);border:1px solid #d5e1fa;border-radius:0 0 22px 22px}
+.hero h1 em{color:#1747a6}
+.who a{background:#fafdff;border-color:#d5e1fa}
+.sec.alt{background:#e4edff;border-color:#d3e0fb}
+.sec.alt .cc{background:#f8faff}
+.sec-h .eyebrow{color:#1747a6}
+.price-card{background:#f9fbff;border-color:#d4e0f7}
+.price-card.best{border-color:#2458bd}
+.price-card.promo{border-color:#2458bd;background:#edf3ff}
+.price-card .ribbon{background:#2458bd}
+.strip{background:#173f91}
+@media (max-width:900px){.hero{border-radius:0 0 18px 18px}}
